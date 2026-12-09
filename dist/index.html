@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="중원대학교 외국인 학생을 위한 한국어·영어 학교생활 길잡이.">
+  <title>중원대학교 AI 유학생 안내</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="locales.js" defer></script>
+  <script src="guide.js" defer></script>
+  <script type="module" src="documents.mjs"></script>
+  <script type="module" src="campusmate-forms.mjs"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="frame header-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">J</span>
+        <span><strong data-i18n="brand">중원대학교 AI 유학생 안내</strong><small>JUNGWON STUDENT GUIDE</small></span>
+      </a>
+      <nav aria-label="주 메뉴" id="navigation">
+        <a href="#ask" data-i18n="navAsk">챗봇</a>
+        <a href="#documents" data-i18n="navDocs">서류 번역</a>
+        <a href="#forms" data-i18n="navForms">행정 서식</a>
+        <a href="#places" data-i18n="navPlaces">캠퍼스 시설</a>
+        <a href="#updates" data-i18n="navUpdates">2027 안내</a>
+        <a href="#support" data-i18n="navHelp">문의처</a>
+      </nav>
+      <label class="sr-only" for="language" data-i18n="languageLabel">안내 언어</label>
+      <select class="language" id="language">
+        <option value="ko" lang="ko">한국어</option>
+        <option value="en" lang="en">English</option>
+        <option value="km" lang="km">ខ្មែរ</option>
+        <option value="uz" lang="uz">O‘zbekcha</option>
+        <option value="vi" lang="vi">Tiếng Việt</option>
+        <option value="ne" lang="ne">नेपाली</option>
+      </select>
+    </div>
+  </header>
+  <main class="frame" id="home">
+    <div class="welcome">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="eyebrow">중원대학교 국제학생 안내</p>
+          <h1 id="hero-title"><span data-i18n="heroFirst">중원대학교</span><br><em data-i18n="heroSecond">AI 유학생 안내</em></h1>
+          <p class="hero-description" data-i18n="heroDescription">입국 준비부터 첫 학기까지. 중원대학교에서 필요한 정보와 도움받을 곳을 찾아보세요.</p>
+          <a class="hero-cta" href="#places" data-i18n="heroCta">시설 위치 보기</a>
+        </div>
+        <div class="globe" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><b></b></div>
+      </section>
+      <section class="ask" id="ask" aria-labelledby="ask-title">
+        <div class="ask-icon" aria-hidden="true">✦</div>
+        <h2 id="ask-title" data-i18n="askTitle">무엇이 궁금하세요?</h2>
+        <p data-i18n="askDescription">대학원 입학 서류, 캠퍼스 위치, 비자, 수강신청에 대해 물어보세요. 답변에 공식 출처를 함께 보여드려요.</p>
+        <div id="chat-log" class="chat-log" role="log" aria-label="대화" tabindex="0"></div>
+        <form id="question-form" role="search">
+          <label class="sr-only" for="question" data-i18n="questionLabel">학교생활 질문</label>
+          <input type="search" id="question" name="q" maxlength="240" required placeholder="예: 기숙사는 어떻게 신청해요?">
+          <button type="submit" data-i18n="askButton">보내기</button>
+        </form>
+        <div id="suggestions" class="chips" aria-label="추천 질문"></div>
+      </section>
+    </div>
+    <section class="feature-guide" aria-labelledby="feature-title">
+      <div class="feature-illustration">
+        <img src="campus-student-guide.png" width="1536" height="1024" loading="lazy" decoding="async" alt="한국의 대학 캠퍼스에서 지도와 휴대전화로 길을 찾는 유학생들" data-i18n-alt="featureImageAlt">
+      </div>
+      <div class="feature-content">
+        <h2 id="feature-title" data-i18n="featureTitle">유학생 안내 이렇게 이용하세요</h2>
+        <dl class="feature-list">
+          <div><dt><a href="#ask" data-i18n="navAsk">챗봇</a></dt><dd data-i18n="featureChat">안내 언어를 선택하고 비자, 입학 서류, 수강신청에 대해 질문하세요. 답변에서 관련 공식 자료를 확인할 수 있어요.</dd></div>
+          <div><dt><a href="#documents" data-i18n="navDocs">서류 번역</a></dt><dd data-i18n="featureDocs">PDF, DOCX, TXT를 선택하거나 원문을 붙여넣고, 번역할 언어를 고르세요.</dd></div>
+          <div><dt><a href="#forms" data-i18n="navForms">행정 서식</a></dt><dd data-i18n="featureForms">휴학, 복학, 생활관 입사, 시간제취업 관련 초안을 작성하고 TXT로 저장하세요.</dd></div>
+          <div><dt><a href="#places" data-i18n="navPlaces">캠퍼스 시설</a></dt><dd data-i18n="featurePlaces">헬스장, 수영장, 박물관, 도서관, 세탁실의 위치를 공식 지도와 함께 확인하세요.</dd></div>
+          <div><dt><a href="#updates" data-i18n="navUpdates">2027 안내</a></dt><dd data-i18n="featureUpdates">외국인 입학전형 시행계획과 학교의 학사·유학생 공지 게시판을 열어 보세요.</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="documents" id="documents" aria-labelledby="documents-title">
+      <div class="section-head">
+        <div><p class="eyebrow" data-i18n="docsOverline">서류 읽기</p><h2 id="documents-title" data-i18n="docsTitle">학생 서류 번역</h2></div>
+      </div>
+      <p class="section-description" data-i18n="docsDescription">텍스트가 있는 PDF, DOCX, TXT를 선택하거나 내용을 붙여넣으세요. 파일은 이 기기에서 읽고 번역합니다.</p>
+      <form class="translation-form" id="translation-form" aria-describedby="translation-hint">
+        <div class="file-row">
+          <label for="document-file" data-i18n="fileLabel">서류 파일 선택</label>
+          <input type="file" id="document-file" accept=".pdf,.docx,.txt,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+        </div>
+        <div class="language-row">
+          <div><label for="document-from" data-i18n="sourceLanguage">원문 언어</label><select id="document-from"></select></div>
+          <div><label for="document-to" data-i18n="targetLanguage">번역할 언어</label><select id="document-to"></select></div>
+        </div>
+        <label for="document-text" data-i18n="textLabel">원문</label>
+        <textarea id="document-text" rows="5" maxlength="6000" required></textarea>
+        <p id="translation-hint" class="translation-hint" data-i18n="docsHint">최대 5MB, 20페이지, 6,000자. 처음에는 번역 모델을 내려받을 수 있어요. 제출용 서류는 담당 기관의 요구 사항을 확인하세요.</p>
+        <div class="translation-actions">
+          <button type="submit" data-i18n="translateButton">번역하기</button>
+          <button type="button" id="translation-clear" class="quiet-button" data-i18n="clearButton">지우기</button>
+        </div>
+        <p id="translation-status" class="translation-status" role="status"></p>
+      </form>
+      <div id="translation-result" class="translation-result" hidden>
+        <div class="section-head"><h3 data-i18n="resultLabel">번역 결과</h3><button class="quiet-button" id="translation-download" type="button" data-i18n="downloadButton">TXT 저장</button></div>
+        <pre id="translated-text" dir="auto" tabindex="0"></pre>
+      </div>
+    </section>
+    <section class="documents" id="forms" aria-labelledby="forms-title">
+      <div class="section-head"><h2 id="forms-title" data-i18n="formsTitle">행정 서식 초안</h2></div>
+      <p class="section-description" data-i18n="formsDescription">정보를 입력해 초안을 만든 뒤 TXT로 저장하세요. 입력값은 이 페이지에서만 사용합니다.</p>
+      <form class="translation-form" id="campusmate-form">
+        <label for="campusmate-form-type" data-i18n="formType">서식 선택</label>
+        <select id="campusmate-form-type">
+          <option value="leave" data-i18n="formLeave">휴학원서</option>
+          <option value="return" data-i18n="formReturn">복학원서</option>
+          <option value="dormitory" data-i18n="formDorm">생활관 입사 신청서</option>
+          <option value="part_time" data-i18n="formWork">시간제취업 확인서</option>
+        </select>
+        <div class="language-row">
+          <div><label for="campusmate-name" data-i18n="formName">이름</label><input id="campusmate-name" maxlength="80" autocomplete="off" required></div>
+          <div><label for="campusmate-student" data-i18n="formStudent">학번</label><input id="campusmate-student" maxlength="30" autocomplete="off"></div>
+          <div><label for="campusmate-dept" data-i18n="formDept">학과</label><input id="campusmate-dept" maxlength="80"></div>
+          <div><label for="campusmate-extra" data-i18n="formExtra">기간 또는 근무처</label><input id="campusmate-extra" maxlength="100"></div>
+        </div>
+        <label for="campusmate-reason" data-i18n="formReason">신청 사유 또는 요청 사항</label>
+        <textarea id="campusmate-reason" rows="3" maxlength="400"></textarea>
+        <div class="translation-actions">
+          <button type="submit" data-i18n="formPreview">초안 만들기</button>
+          <button type="button" id="campusmate-save-form" data-i18n="downloadButton" disabled>TXT 저장</button>
+        </div>
+      </form>
+      <div class="translation-result" id="campusmate-form-result" hidden>
+        <pre id="campusmate-form-text" dir="auto" aria-live="polite"></pre>
+      </div>
+    </section>
+    <section class="places" id="places" aria-labelledby="places-title">
+      <div class="section-head"><div><p class="eyebrow" data-i18n="placesOverline">캠퍼스 생활</p><h2 id="places-title" data-i18n="placesTitle">찾아가는 길</h2></div><a class="source" href="https://www.jwu.ac.kr/map.jsp" data-i18n="mapLink">캠퍼스 지도</a></div>
+      <div class="places-grid" id="places-grid"></div>
+    </section>
+    <section class="updates" id="updates" aria-labelledby="updates-title">
+      <div class="section-head"><div><p class="eyebrow" data-i18n="updatesOverline">학교 공식 자료</p><h2 id="updates-title" data-i18n="updatesTitle">2027학년도 안내</h2></div></div>
+      <p class="section-description" data-i18n="updatesDescription">외국인 전형과 학사 공지의 새 소식은 연결된 학교 게시판에서 확인하세요.</p>
+      <div class="support-grid" id="update-cards"></div>
+    </section>
+    <section class="support" id="support" aria-labelledby="support-title">
+      <h2 id="support-title" data-i18n="supportTitle">어디에 문의하면 될까요?</h2>
+      <div class="support-grid" id="contacts"></div>
+    </section>
+    <noscript><p>질문 검색을 사용하려면 JavaScript를 켜 주세요. Enable JavaScript to search for answers.</p></noscript>
+  </main>
+  <footer class="frame footer">
+    <p data-i18n="footer">학생 생활 안내 프로젝트 · 최신 일정과 요건은 연결된 공식 안내에서 확인하세요.</p>
+    <a href="https://www.jwu.ac.kr/main" data-i18n="universityLink">중원대학교 공식 홈페이지</a>
+  </footer>
+</body>
+</html>
